@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Global rules",
+    "description": "Adds durable user rules to the system prompt of every request, with a list-style sidebar panel to create, edit, delete, enable, or disable each rule individually and a master switch that turns all of them on or off."
+  }
+}

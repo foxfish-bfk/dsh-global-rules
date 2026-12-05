@@ -1,0 +1,61 @@
+{
+  "name": "@local/dsh-global-rules",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "把用户长期规则注入每次模型请求的 system prompt，并提供同源 HTTP 路由供面板读写。",
+  "author": "foxfish-bfk",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "global-rules",
+    "system-prompt"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/foxfish-bfk/dsh-global-rules.git"
+  },
+  "homepage": "https://github.com/foxfish-bfk/dsh-global-rules",
+  "bugs": {
+    "url": "https://github.com/foxfish-bfk/dsh-global-rules/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "assets/icon-180.png",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.4"
+  },
+  "scripts": {
+    "check": "node --check index.js && node --check client.js",
+    "test": "node tests/selftest.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}
