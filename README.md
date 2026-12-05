@@ -98,19 +98,17 @@ POST 请求体是部分字段：
 
 ## 安装
 
-> 本机已于 2026-12-05 以 `link:` 方式装进 desktop profile（升级见上方"升级到 v0.2.0 的注意事项"）；下面是换机器/重装时可复用的安装方式。
+从 GitHub 安装（包在仓库根目录）：
 
-1. 在 DSH 会话中调用 `plugin_manager` 的 `install_bundle`，`target` 传本地目录：
+```powershell
+dsh plugin --profile <profile> add https://github.com/foxfish-bfk/dsh-global-rules
+```
 
-   ```text
-   D:\deepseekwork\tools\dsh-global-rules
-   ```
+本地开发时可直接用目录安装：
 
-2. 使用 CLI：
-
-   ```powershell
-   dsh plugin --profile desktop add "D:\deepseekwork\tools\dsh-global-rules"
-   ```
+```powershell
+dsh plugin --profile <profile> add <path-to-package>
+```
 
 `cordis.patch.yml` 会插入 id 为 `global-rules` 的插件条目并默认启用。若安装后未生效，按 DSH 的提示重启。
 
@@ -138,7 +136,7 @@ POST 请求体是部分字段：
 - 契约对账 **21/21**（迁移、编号注入、逐条停用、去重、截断、槽位、报文）；Client 冒烟 **11/11**（模块 id、两个槽位注册、组件类型）；
 - 全部文件 UTF-8 无 BOM；
 - **v0.1.0 已实机验证**（2026-12-05）：路由 200、系统提示出现 `<global_rules>`、清空后同一会话内立即消失、`sidebar.panellist` 与 `main` 槽位 `active`；
-- **v0.2.0 尚未在真实页面验证**：Host 代码已就位，等重启 DSH 后生效；列表交互与视觉待重启后目验。
+- **v0.2.0 Host 已实机验证**：重启后 `GET` 返回 v2 形状、逐条规则按顺序注入；Client 列表界面尚未目验（待面板刷新后确认）。
 
 ## 自测
 
