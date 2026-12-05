@@ -1,11 +1,11 @@
-# @local/dsh-global-rules
+# dsh-global-rules
 
 **English summary** — A DSH bundle (Host + Client) that maintains a list of long-lived user rules and injects them into the system prompt of every model request.
 Rules are managed in the "Global rules" panel in the left sidebar, where each rule can be added, edited, enabled/disabled, and deleted individually.
 Enabled rules are injected as a `<global_rules>` section for the main session, sub-agents, and newly created sessions, taking effect from the next request without a restart.
 Rule data is stored as JSON at `$DSH_HOME/rules/global.json` (`$DSH_HOME` defaults to `~/.dsh`).
 
-DSH 私有 bundle（**Host 半 + Client 半**）：维护一组「用户长期规则」，作为 system prompt 段落注入每次模型请求（主会话、子代理以及之后新建的会话）；左侧边栏的「全局规则」面板负责逐条新建/编辑/删除/启停，Host 半另提供同源 HTTP 路由供其读写。
+DSH bundle（**Host 半 + Client 半**，包名 `@local/dsh-global-rules`）：维护一组「用户长期规则」，作为 system prompt 段落注入每次模型请求（主会话、子代理以及之后新建的会话）；左侧边栏的「全局规则」面板负责逐条新建/编辑/删除/启停，Host 半另提供同源 HTTP 路由供其读写。
 
 ## 行为
 
